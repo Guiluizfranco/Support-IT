@@ -5,13 +5,14 @@
 package com.mycompany.support.it.service;
 
 import com.mycompany.support.it.dto.ResponseDTO;
-import com.mycompany.support.it.dto.UserEntityDTO;
+import com.mycompany.support.it.dto.user.CreateUserDTO;
+import com.mycompany.support.it.dto.user.ResponseUserDTO;
+import com.mycompany.support.it.dto.user.UpdateUserDTO;
 import com.mycompany.support.it.entity.UserEntity;
 import com.mycompany.support.it.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.NoSuchElementException;
-import org.openapitools.jackson.nullable.JsonNullable;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -20,121 +21,144 @@ import org.springframework.stereotype.Service;
  *
  * @author guil_dev
  */
+
+
 @Service
 public class UserService {
-    
-    private final UserRepository userRepostiory;
-    ResponseDTO response = new ResponseDTO();
-    
-    public UserService(UserRepository userRepostiory){
-        this.userRepostiory = userRepostiory;
+
+    private final UserRepository userRepository;
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(10);
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
-    
-    BCryptPasswordEncoder  encoder = new BCryptPasswordEncoder (16);
-    
-    public ResponseDTO CreateUser(UserEntityDTO dto){
+
+    public ResponseDTO createUser(CreateUserDTO dto) {
 
         UserEntity user = new UserEntity();
-        
-        user.setNome(dto.getNome().get());
-        user.setUsuario(dto.getUsuario().get());
-        user.setEmail(dto.getEmail().get());
-        
-        String senha = encoder.encode(dto.getSenha().get());
-        user.setSenha(senha);
-        
-        user.setDepartamento(dto.getDepartamento().get());
-        
-        userRepostiory.save(user);
-        
+
+        user.setNome(dto.getNome());
+        user.setUsuario(dto.getUsuario());
+        user.setEmail(dto.getEmail());
+        user.setSenha(encoder.encode(dto.getSenha()));
+        user.setDepartamento(dto.getDepartamento());
+
+        userRepository.save(user);
+
+        ResponseDTO response = new ResponseDTO();
         response.setMessage("Usuário cadastrado com sucesso");
-        
+
         return response;
-        
     }
-    
-    public UserEntityDTO FindUserById(Integer id){
-         
-         UserEntity user = userRepostiory.findById(id).orElseThrow(() -> new NoSuchElementException("Usuário não encontrado"));
-         UserEntityDTO dto = new UserEntityDTO();
-         
-         dto.setNome(JsonNullable.of(user.getNome()));
-         dto.setUsuario(JsonNullable.of(user.getUsuario()));
-         dto.setEmail(JsonNullable.of(user.getEmail()));
-         dto.setDepartamento(JsonNullable.of(user.getDepartamento()));
-         
-         return dto;
-        
-    }
-    
-    public UserEntityDTO FindUserByUsuario(String userName){
-        
-        UserEntity user = userRepostiory.findByUsuario(userName).orElseThrow(() -> new NoSuchElementException("Usuário não encontrado"));
-        UserEntityDTO dto = new UserEntityDTO();
-        
-         dto.setNome(JsonNullable.of(user.getNome()));
-         dto.setUsuario(JsonNullable.of(user.getUsuario()));
-         dto.setEmail(JsonNullable.of(user.getEmail()));
-         dto.setDepartamento(JsonNullable.of(user.getDepartamento()));
-         
-         return dto;
-    }
-    
-    public List<UserEntity> FindAllUsers(){
-        
-        return userRepostiory.findAll();
-        
-    }
-    
-    @Transactional
-    public ResponseDTO UpdateUserById(Integer id, UserEntityDTO dto){
-  
-            UserEntity user = userRepostiory.findById(id).orElseThrow(() -> new NoSuchElementException("Usuário não encontrado")); 
-            
-            dto.getNome().ifPresent(user::setNome);
-            dto.getUsuario().ifPresent(user::setUsuario);
-            dto.getEmail().ifPresent(user::setEmail);
-            dto.getSenha().ifPresent(user::setSenha);
-            dto.getDepartamento().ifPresent(user::setDepartamento);
-            
-            userRepostiory.save(user);
-            
-            response.setMessage("Usuário atualizado com sucesso!");
 
-            return response;
-    } 
-    
-    @Transactional
-    public ResponseDTO UpdateUserByUsuario(String userName, UserEntityDTO dto){
+    public ResponseUserDTO findUserById(Integer id) {
 
-            UserEntity user = userRepostiory.findByUsuario(userName).orElseThrow(() -> new NoSuchElementException("Usuário não encontrado"));
-            
-            
-            dto.getNome().ifPresent(user::setNome);
-            dto.getUsuario().ifPresent(user::setUsuario);
-            dto.getEmail().ifPresent(user::setEmail);
-            dto.getSenha().ifPresent(user::setSenha);
-            dto.getDepartamento().ifPresent(user::setDepartamento);
-            
-            userRepostiory.save(user);
-            
-            response.setMessage("Usuário atualizado");
- 
-           return response;
-        
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(() ->
+                        new NoSuchElementException("Usuário não encontrado"));
+
+        ResponseUserDTO dto = new ResponseUserDTO();
+
+        dto.setId(user.getId());
+        dto.setNome(user.getNome());
+        dto.setUsuario(user.getUsuario());
+        dto.setEmail(user.getEmail());
+        dto.setDepartamento(user.getDepartamento());
+
+        return dto;
     }
-    
-    public ResponseDTO DeleteUserById(Integer id){
-        
-        userRepostiory.findById(id).orElseThrow(() -> new NoSuchElementException("Usuário não encontrado")); 
-            
-            
-        userRepostiory.deleteById(id);
-            
+
+    public ResponseUserDTO findUserByUsuario(String userName) {
+
+        UserEntity user = userRepository.findByUsuario(userName)
+                .orElseThrow(() ->
+                        new NoSuchElementException("Usuário não encontrado"));
+
+        ResponseUserDTO dto = new ResponseUserDTO();
+
+        dto.setId(user.getId());
+        dto.setNome(user.getNome());
+        dto.setUsuario(user.getUsuario());
+        dto.setEmail(user.getEmail());
+        dto.setDepartamento(user.getDepartamento());
+
+        return dto;
+    }
+
+    public List<ResponseUserDTO> findAllUsers() {
+
+        return userRepository.findAll().stream()
+                .map(user -> {
+                    ResponseUserDTO dto = new ResponseUserDTO();
+
+                    dto.setId(user.getId());
+                    dto.setNome(user.getNome());
+                    dto.setUsuario(user.getUsuario());
+                    dto.setEmail(user.getEmail());
+                    dto.setDepartamento(user.getDepartamento());
+
+                    return dto;
+                }).toList();
+    }
+
+    @Transactional
+    public ResponseDTO updateUserById(Integer id, UpdateUserDTO dto) {
+
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(() ->
+                        new NoSuchElementException("Usuário não encontrado"));
+
+        dto.getNome().ifPresent(user::setNome);
+        dto.getUsuario().ifPresent(user::setUsuario);
+        dto.getEmail().ifPresent(user::setEmail);
+        dto.getDepartamento().ifPresent(user::setDepartamento);
+
+        dto.getSenha().ifPresent(senha ->
+                user.setSenha(encoder.encode(senha)));
+
+        userRepository.save(user);
+
+        ResponseDTO response = new ResponseDTO();
+        response.setMessage("Usuário atualizado com sucesso!");
+
+        return response;
+    }
+
+    @Transactional
+    public ResponseDTO updateUserByUsuario(String userName, UpdateUserDTO dto) {
+
+        UserEntity user = userRepository.findByUsuario(userName)
+                .orElseThrow(() ->
+                        new NoSuchElementException("Usuário não encontrado"));
+
+        dto.getNome().ifPresent(user::setNome);
+        dto.getUsuario().ifPresent(user::setUsuario);
+        dto.getEmail().ifPresent(user::setEmail);
+        dto.getDepartamento().ifPresent(user::setDepartamento);
+
+        dto.getSenha().ifPresent(senha ->
+                user.setSenha(encoder.encode(senha)));
+
+        userRepository.save(user);
+
+        ResponseDTO response = new ResponseDTO();
+        response.setMessage("Usuário atualizado com sucesso!");
+
+        return response;
+    }
+
+    public ResponseDTO deleteUserById(Integer id) {
+
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(() ->
+                        new NoSuchElementException("Usuário não encontrado"));
+
+        userRepository.delete(user);
+
+        ResponseDTO response = new ResponseDTO();
         response.setMessage("Usuário deletado com sucesso");
-  
+
         return response;
-        
     }
-    
 }
+

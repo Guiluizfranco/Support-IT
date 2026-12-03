@@ -5,8 +5,9 @@
 package com.mycompany.support.it.controller;
 
 import com.mycompany.support.it.dto.ResponseDTO;
-import com.mycompany.support.it.dto.UserEntityDTO;
-import com.mycompany.support.it.entity.UserEntity;
+import com.mycompany.support.it.dto.user.CreateUserDTO;
+import com.mycompany.support.it.dto.user.ResponseUserDTO;
+import com.mycompany.support.it.dto.user.UpdateUserDTO;
 import com.mycompany.support.it.service.UserService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -25,65 +26,63 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author guil_dev
  */
+
 @RestController
-@RequestMapping("user")
+@RequestMapping("/user")
 public class UserController {
-    
+
     private final UserService service;
-    
-    public UserController(UserService service){
+
+    public UserController(UserService service) {
         this.service = service;
     }
-   
-   @PostMapping 
-   public ResponseEntity<?> CreateUser(@Valid @RequestBody UserEntityDTO dto){
-       
-       return ResponseEntity.ok(service.CreateUser(dto));
-   }
-   
-   @GetMapping("/id/{id}")
-   public UserEntityDTO FindUserById(@PathVariable Integer id){
-       return service.FindUserById(id);
-   }
-   
-   @GetMapping("/user/{userName}")
-   public UserEntityDTO FindUserByUsuario(
-           @PathVariable String userName){
-       
-       return service.FindUserByUsuario(userName);
-       
-   }
-   
-   @GetMapping
-   public List<UserEntity> FindAllUsers(){
-       
-       return service.FindAllUsers();
-       
-   }
-   
-   @PatchMapping("/id")
-   public ResponseDTO UpdateUserById(
-           @RequestBody UserEntityDTO dto,
-           @RequestParam Integer id){
-       
-       return service.UpdateUserById(id, dto);
-       
-   }
-   
-   @PatchMapping("/userName")
-   public ResponseDTO UpdateUserByUsuario(
-           @RequestBody UserEntityDTO dto,
-           @RequestParam String userName){
-       
-      return service.UpdateUserByUsuario(userName, dto);
-       
-   }
-   
-   @DeleteMapping("/{id}")
-   public ResponseDTO DeleteUserById(@PathVariable Integer id){
-       
-       return service.DeleteUserById(id);
-       
-   }
-   
+
+    @PostMapping
+    public ResponseEntity<ResponseDTO> createUser(
+            @Valid @RequestBody CreateUserDTO dto) {
+
+        return ResponseEntity.ok(service.createUser(dto));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseUserDTO findUserById(@PathVariable Integer id) {
+
+        return service.findUserById(id);
+    }
+
+    @GetMapping("/search")
+    public ResponseUserDTO findUserByUsuario(
+            @RequestParam String usuario) {
+
+        return service.findUserByUsuario(usuario);
+    }
+
+    @GetMapping
+    public List<ResponseUserDTO> findAllUsers() {
+
+        return service.findAllUsers();
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseDTO updateUserById(
+            @PathVariable Integer id,
+            @RequestBody UpdateUserDTO dto) {
+
+        return service.updateUserById(id, dto);
+    }
+
+    @PatchMapping("/search")
+    public ResponseDTO updateUserByUsuario(
+            @RequestParam String usuario,
+            @RequestBody UpdateUserDTO dto) {
+
+        return service.updateUserByUsuario(usuario, dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseDTO deleteUserById(@PathVariable Integer id) {
+
+        return service.deleteUserById(id);
+    }
 }
+

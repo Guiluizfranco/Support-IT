@@ -4,12 +4,12 @@
  */
 package com.mycompany.support.it.controller;
 
-import com.mycompany.support.it.dto.CallEntityDTO;
 import com.mycompany.support.it.dto.ResponseDTO;
-import com.mycompany.support.it.entity.CallEntity;
+import com.mycompany.support.it.dto.call.CreateCallDTO;
+import com.mycompany.support.it.dto.call.ResponseCallDTO;
+import com.mycompany.support.it.dto.call.UpdateCallDTO;
 import com.mycompany.support.it.service.CallService;
 import jakarta.validation.Valid;
-import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,63 +25,58 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author guil_dev
  */
+
 @RestController
 @RequestMapping("/call")
 public class CallController {
-    
+
     private final CallService service;
-    
-    public CallController(CallService service){
+
+    public CallController(CallService service) {
         this.service = service;
     }
-    
+
     @PostMapping
-    public ResponseEntity<?> CreateCall(@Valid @RequestBody CallEntityDTO dto){
-        return ResponseEntity.ok(service.CreateCall(dto));
+    public ResponseEntity<ResponseDTO> createCall(
+            @Valid @RequestBody CreateCallDTO dto) {
+        return ResponseEntity.ok(service.createCall(dto));
     }
-    
+
     @PatchMapping("/status/{id}")
-    public ResponseDTO AlterStatusCall(
+    public ResponseDTO alterStatusCall(
             @PathVariable int id,
-            @RequestBody CallEntityDTO dto){
-        
-        return service.AlterStatusCall(dto, id);
-        
+            @RequestBody UpdateCallDTO dto) {
+        return service.alterStatusCall(dto, id);
     }
-    
+
     @PatchMapping("/tecnico/{id}")
-    public ResponseDTO AlterTecnicoAssociateCall(
+    public ResponseDTO alterTecnicoAssociateCall(
             @PathVariable int id,
-            @RequestBody CallEntityDTO dto){
-        
-        return service.AlterTecnicoAssociateCall(dto, id);
-        
+            @RequestBody UpdateCallDTO dto) {
+        return service.alterTecnicoAssociateCall(dto, id);
     }
-    
-    
+
     @GetMapping
-    public Page<CallEntity> GetAllCalls(
+    public Page<ResponseCallDTO> getAllCall(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size){
-        
-        return service.GetAllCall(page, size);
+            @RequestParam(defaultValue = "10") int size) {
+        return service.getAllCall(page, size);
     }
-    
-    @GetMapping("/{id}")
-    public Page<CallEntity> GetAllUserCalls(
+
+    @GetMapping("/user/{id}")
+    public Page<ResponseCallDTO> getAllUserCalls(
             @PathVariable Integer id,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size){
-        
-        return service.GetAllUserCalls(id, page, size);
+            @RequestParam(defaultValue = "10") int size) {
+        return service.getAllUserCalls(id, page, size);
     }
-    
-    @GetMapping("/search")
-    public Page<CallEntity> GetAllStatusCalls(
+
+    @GetMapping("/status")
+    public Page<ResponseCallDTO> getAllStatusCalls(
             @RequestParam String status,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size){
-        
-        return service.GetAllStatusCalls(status, page, size);
+            @RequestParam(defaultValue = "10") int size) {
+        return service.getAllStatusCalls(status, page, size);
     }
 }
+

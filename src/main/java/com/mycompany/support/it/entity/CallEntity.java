@@ -56,7 +56,12 @@ public class CallEntity {
     
     @OneToMany(mappedBy = "call")
     
-    
+    public Integer getId(){
+        return id;
+    }
+    public void setTitulo(Integer id){
+        this.id = id;
+    }
     
     public String getTitulo(){
         return titulo;
