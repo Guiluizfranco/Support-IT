@@ -6,10 +6,14 @@ package com.mycompany.support.it.service;
 
 import com.mycompany.support.it.dto.ResponseDTO;
 import com.mycompany.support.it.dto.TecnicoEntityDTO;
+import com.mycompany.support.it.dto.tecnico.CreateTecnicoDTO;
+import com.mycompany.support.it.dto.tecnico.ResponseTecnicoDTO;
+import com.mycompany.support.it.dto.tecnico.UpdateTecnicoDTO;
 import com.mycompany.support.it.entity.CallEntity;
 import com.mycompany.support.it.entity.TecnicoEntity;
 import com.mycompany.support.it.repository.CallRepository;
 import com.mycompany.support.it.repository.TecnicoRepository;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
@@ -18,155 +22,183 @@ import org.springframework.stereotype.Service;
  *
  * @author guil_dev
  */
+
+
 @Service
 public class TecnicoService {
-    
+
     private final TecnicoRepository tecnicoRepository;
     private final CallRepository callRepository;
-    
-    ResponseDTO response = new ResponseDTO();
-    
-    public TecnicoService(TecnicoRepository tecnicoRepository, CallRepository callRepository){
+
+    public TecnicoService(
+            TecnicoRepository tecnicoRepository,
+            CallRepository callRepository) {
+        
         this.tecnicoRepository = tecnicoRepository;
         this.callRepository = callRepository;
     }
-    
-    public ResponseDTO CreateTecnico(TecnicoEntityDTO dto){
-        
+
+    public ResponseDTO createTecnico(CreateTecnicoDTO dto) {
+
         TecnicoEntity tecnico = new TecnicoEntity();
-        
-        tecnico.setNome(dto.getNome().get()); 
-        tecnico.setEmail(dto.getEmail().get());
-        tecnico.setEspecialidade(dto.getEspecialidade().get());
+
+        tecnico.setNome(dto.getNome());
+        tecnico.setEmail(dto.getEmail());
+        tecnico.setEspecialidade(dto.getEspecialidade());
         tecnico.setAtivo(true);
-        
+
         tecnicoRepository.save(tecnico);
-        
-        response.setMessage("Tecnico cadastrado com sucesso");
-        
+
+        ResponseDTO response = new ResponseDTO();
+        response.setMessage("Técnico cadastrado com sucesso");
+
         return response;
     }
-          
-   public ResponseDTO AlterSpeciality (int id, TecnicoEntityDTO dto){
-       
-       TecnicoEntity tecnico = tecnicoRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Técnico informado não existe"));
-       
-       if(tecnico.getAtivo()){
-           if(dto.getEspecialidade().isPresent()){
-               
-               String novaEspecialidade = dto.getEspecialidade().get();
-               
-               if(novaEspecialidade.equals(tecnico.getEspecialidade()) && novaEspecialidade != null){
-                   response.setMessage("Especialidade já atribuída ao técnico");
-                   return response;
-                   
-               }
-               
-               dto.getNome().ifPresent(tecnico::setNome);
-               dto.getEmail().ifPresent(tecnico::setEmail);
-               dto.getEspecialidade().ifPresent(tecnico::setEspecialidade);
-               tecnicoRepository.save(tecnico);
-               response.setMessage("Técnico alterado com sucesso");
-           }
-             
-       }else{
-           
-         response.setMessage("Técnico se encontra inativo");
-           
-       }
- 
-       return response;
-       
-   }
-   
-   public ResponseDTO DeleteTecnico (int id){
-       
-       int i;
-       
-       TecnicoEntity tecnico = tecnicoRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Técnico informado não existe"));
-       CallEntity chamado;
-       List<CallEntity> listaChamado = callRepository.findAllByTecnico(tecnico);
-       
-       if(listaChamado.isEmpty()){
-           
-           tecnicoRepository.deleteById(id);
-           
-       }else{
-           
-           for(i = 0; i < listaChamado.size(); i++){
-           
-           chamado = listaChamado.get(i);
-           chamado.setTecnicoEntity(null);
-           
-             }
-           
-           tecnicoRepository.deleteById(id);
 
-       }
-       
-       response.setMessage("Tecnico excluído com sucesso");
-       return response;
-       
-   }
-   
-   public ResponseDTO AlterStatusTecnico(int id, TecnicoEntityDTO dto){
-       
-       TecnicoEntity tecnico = tecnicoRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Técnico informado não existe"));
-       
-       dto.getNome().ifPresent(tecnico::setNome);
-       dto.getEmail().ifPresent(tecnico::setEmail);
-       dto.getEspecialidade().ifPresent(tecnico::setEspecialidade);
-       
-        switch(dto.getStatus().toLowerCase()){
-           
-           case "ativo":
-               
-               if(tecnico.getAtivo()){
-                   
-                   response.setMessage("Técnico já se encontra ativo");
-                   
-               }else{
+    public ResponseDTO alterSpeciality(
+            int id,
+            UpdateTecnicoDTO dto) {
 
-                   tecnico.setAtivo(!tecnico.getAtivo());
-                   
-                   tecnicoRepository.save(tecnico);
-                   
-                   response.setMessage("Status alterado com sucesso!");
-                   
-               }
-               break;
-               
-           case "inativo":      
-               
-               if(tecnico.getAtivo()){
+        TecnicoEntity tecnico = tecnicoRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Técnico informado não existe"));
 
-                   tecnico.setAtivo(!tecnico.getAtivo());
-                   
-                   tecnicoRepository.save(tecnico);
-                   
-                   response.setMessage("Status alterado com sucesso!");
-  
-               }else{
-                   response.setMessage("Técnico já se encontra inativo");
- 
-               }
-               break;
-               
-           default:
-               
-               response.setMessage("Não foi possivel alterar o status. Insira um valor válido (Ativo / Inativo)");
-               
-       }
-               
-       return response;
-       
-       
-   }
-   
-   public List SelectAllTecnico(){       
-       
-       return tecnicoRepository.findAll();
-       
-   }
-    
+        ResponseDTO response = new ResponseDTO();
+
+        if (!tecnico.getAtivo()) {
+            response.setMessage("Técnico se encontra inativo");
+            return response;
+        }
+
+        if (!dto.getEspecialidade().isPresent()) {
+            throw new IllegalArgumentException(
+                    "Informe a especialidade");
+        }
+
+        String novaEspecialidade = dto.getEspecialidade().get();
+
+        if (novaEspecialidade == null
+                || novaEspecialidade.isBlank()) {
+            throw new IllegalArgumentException(
+                    "A especialidade não pode ser vazia");
+        }
+
+        if (novaEspecialidade.equals(tecnico.getEspecialidade())) {
+            response.setMessage(
+                    "Especialidade já atribuída ao técnico");
+            return response;
+        }
+
+        tecnico.setEspecialidade(novaEspecialidade);
+        tecnicoRepository.save(tecnico);
+
+        response.setMessage("Especialidade alterada com sucesso");
+
+        return response;
+    }
+
+    @Transactional
+    public ResponseDTO deleteTecnico(int id) {
+
+        TecnicoEntity tecnico = tecnicoRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Técnico informado não existe"));
+
+        List<CallEntity> listaChamado =
+                callRepository.findAllByTecnico(tecnico);
+
+        for (CallEntity chamado : listaChamado) {
+            chamado.setTecnicoEntity(null);
+            callRepository.save(chamado);
+        }
+
+        tecnicoRepository.delete(tecnico);
+
+        ResponseDTO response = new ResponseDTO();
+        response.setMessage("Técnico excluído com sucesso");
+
+        return response;
+    }
+
+    public ResponseDTO alterStatusTecnico(
+            int id,
+            UpdateTecnicoDTO dto) {
+
+        TecnicoEntity tecnico = tecnicoRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Técnico informado não existe"));
+
+        ResponseDTO response = new ResponseDTO();
+
+        if (!dto.getStatus().isPresent()) {
+            throw new IllegalArgumentException(
+                    "Informe um status");
+        }
+
+        String status = dto.getStatus().get();
+
+        if (status == null || status.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Informe um status válido: Ativo ou Inativo");
+        }
+
+        switch (status.trim().toLowerCase()) {
+
+            case "ativo":
+
+                if (tecnico.getAtivo()) {
+                    response.setMessage(
+                            "Técnico já se encontra ativo");
+                } else {
+                    tecnico.setAtivo(true);
+                    tecnicoRepository.save(tecnico);
+                    response.setMessage(
+                            "Status alterado com sucesso!");
+                }
+                break;
+
+            case "inativo":
+
+                if (!tecnico.getAtivo()) {
+                    response.setMessage(
+                            "Técnico já se encontra inativo");
+                } else {
+                    tecnico.setAtivo(false);
+                    tecnicoRepository.save(tecnico);
+                    response.setMessage(
+                            "Status alterado com sucesso!");
+                }
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Status inválido! Escolha Ativo ou Inativo");
+        }
+
+        return response;
+    }
+
+    public List<ResponseTecnicoDTO> selectAllTecnico() {
+
+        return tecnicoRepository.findAll().stream().map(tecnico -> {
+
+            ResponseTecnicoDTO dto = new ResponseTecnicoDTO();
+
+            dto.setId(tecnico.getId());
+            dto.setNome(tecnico.getNome());
+            dto.setEmail(tecnico.getEmail());
+            dto.setEspecialidade(tecnico.getEspecialidade());
+
+            if (tecnico.getAtivo()) {
+                dto.setStatus("Ativo");
+            } else {
+                dto.setStatus("Inativo");
+            }
+
+            return dto;
+
+        }).toList();
+    }
 }
+
+

@@ -6,6 +6,9 @@ package com.mycompany.support.it.controller;
 
 import com.mycompany.support.it.dto.CommentDTO;
 import com.mycompany.support.it.dto.ResponseDTO;
+import com.mycompany.support.it.dto.comment.CreateCommentDTO;
+import com.mycompany.support.it.dto.comment.ResponseCommentDTO;
+import com.mycompany.support.it.dto.comment.UpdateCommentDTO;
 import com.mycompany.support.it.service.CommentService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -22,42 +25,43 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author guil_dev
  */
+
 @RestController
 @RequestMapping("/comment")
 public class CommentController {
-    
+
     private final CommentService service;
-    
-    public CommentController(CommentService service){
+
+    public CommentController(CommentService service) {
         this.service = service;
     }
-    
+
     @PostMapping
-    public ResponseEntity<?> CreateComment(@Valid @RequestBody CommentDTO dto){
-        
-        return ResponseEntity.ok(service.CreateComment(dto));
-        
+    public ResponseEntity<ResponseDTO> createComment(
+            @Valid @RequestBody CreateCommentDTO dto) {
+
+        return ResponseEntity.ok(service.createComment(dto));
     }
-    
+
     @GetMapping
-    public List SelectAllComment(){
-        
-        return service.SelectAllComments();
+    public List<ResponseCommentDTO> selectAllComments() {
+
+        return service.selectAllComments();
     }
-    
+
     @GetMapping("/{id}")
-    public List SelectAllByCall(@PathVariable int id){
-        
-        return service.SelectCommentsByCall(id);
-        
+    public List<ResponseCommentDTO> selectCommentsByCall(
+            @PathVariable int id) {
+
+        return service.selectCommentsByCall(id);
     }
-    
+
     @PatchMapping("/{id}")
-    public ResponseDTO AlterTextComment(
+    public ResponseDTO alterTextComment(
             @PathVariable int id,
-            @RequestBody CommentDTO dto){
-        
-        return service.AlterTextComment(id, dto);
-        
+            @RequestBody UpdateCommentDTO dto) {
+
+        return service.alterTextComment(id, dto);
     }
 }
+

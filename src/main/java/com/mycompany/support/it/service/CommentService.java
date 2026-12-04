@@ -6,6 +6,9 @@ package com.mycompany.support.it.service;
 
 import com.mycompany.support.it.dto.CommentDTO;
 import com.mycompany.support.it.dto.ResponseDTO;
+import com.mycompany.support.it.dto.comment.CreateCommentDTO;
+import com.mycompany.support.it.dto.comment.ResponseCommentDTO;
+import com.mycompany.support.it.dto.comment.UpdateCommentDTO;
 import com.mycompany.support.it.entity.CallEntity;
 import com.mycompany.support.it.entity.CommentEntity;
 import com.mycompany.support.it.entity.UserEntity;
@@ -21,75 +24,122 @@ import org.springframework.stereotype.Service;
  *
  * @author guil_dev
  */
+
 @Service
 public class CommentService {
-    
+
     private final CommentRepository commentRepository;
     private final CallRepository callRepository;
     private final UserRepository userRepository;
-    
-    public CommentService(CommentRepository commentRepository,CallRepository callRepository, UserRepository userRepository){
+
+    public CommentService(
+            CommentRepository commentRepository,
+            CallRepository callRepository,
+            UserRepository userRepository) {
         this.commentRepository = commentRepository;
         this.callRepository = callRepository;
         this.userRepository = userRepository;
     }
-    
-    ResponseDTO response = new ResponseDTO();
-    
-    LocalDate today = LocalDate.now();
-    
-    public ResponseDTO CreateComment(CommentDTO dto){
-        
-        CommentEntity comment = new CommentEntity();
-        
-        CallEntity call = callRepository.findById(dto.getCallId()).orElseThrow(() -> new NoSuchElementException("Chamada não encontada"));
-        UserEntity user = userRepository.findById(dto.getUserId()).orElseThrow(() -> new NoSuchElementException("Usuário não encontado"));
-        
-        if(call.getDataFechamento() == null){
-            
-          comment.setTexto(dto.getTexto());
-          comment.setLocalDate(today);
-          comment.setUser(user);
-          comment.setCall(call);
-        
-          commentRepository.save(comment);
-           
-          response.setMessage("Comentário inserido!");
-            
-        }else{
-            
-          response.setMessage("Não é possível incluir comentário, pois o chamado se encontra fechado!");
 
+    public ResponseDTO createComment(CreateCommentDTO dto) {
+
+        CallEntity call = callRepository.findById(dto.getCallId())
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Chamado não encontrado"));
+
+        UserEntity user = userRepository.findById(dto.getUserId())
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Usuário não encontrado"));
+
+        if (call.getStatus().equalsIgnoreCase("fechado")) {
+            throw new IllegalArgumentException(
+                    "Não é possível incluir comentário, pois o chamado está fechado");
         }
-        
-        return response;
 
-    }
-    
-    public List SelectAllComments(){
-        
-        return commentRepository.findAll();
+        CommentEntity comment = new CommentEntity();
 
-    }
-    
-    public List SelectCommentsByCall(int id){
-        
-        CallEntity call = callRepository.findById(id).get();
-        
-        return commentRepository.findAllByCall(call);
-        
-    }    
-    
-    public ResponseDTO AlterTextComment(int id, CommentDTO dto){
-        
-        CommentEntity comment = commentRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Comentario não encontrado"));
-        
         comment.setTexto(dto.getTexto());
+        comment.setLocalDate(LocalDate.now());
+        comment.setUser(user);
+        comment.setCall(call);
+
         commentRepository.save(comment);
-        
-        response.setMessage("Comentario alterado com sucesso");
-        
+
+        ResponseDTO response = new ResponseDTO();
+        response.setMessage("Comentário inserido com sucesso!");
+
         return response;
-        
+    }
+
+    public List<ResponseCommentDTO> selectAllComments() {
+
+        return commentRepository.findAll().stream().map(comment -> {
+
+            ResponseCommentDTO dto = new ResponseCommentDTO();
+
+            dto.setId(comment.getId());
+            dto.setTexto(comment.getTexto());
+            dto.setData(comment.getLocalDate());
+            dto.setUserId(comment.getUser().getId());
+            dto.setCallId(comment.getCall().getId());
+
+            return dto;
+
+        }).toList();
+    }
+
+    public List<ResponseCommentDTO> selectCommentsByCall(int id) {
+
+        CallEntity call = callRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Chamado não encontrado"));
+
+        return commentRepository.findAllByCall(call).stream().map(comment -> {
+
+            ResponseCommentDTO dto = new ResponseCommentDTO();
+
+            dto.setId(comment.getId());
+            dto.setTexto(comment.getTexto());
+            dto.setData(comment.getLocalDate());
+            dto.setUserId(comment.getUser().getId());
+            dto.setCallId(comment.getCall().getId());
+
+            return dto;
+
+        }).toList();
+    }
+
+    public ResponseDTO alterTextComment(int id, UpdateCommentDTO dto) {
+
+        CommentEntity comment = commentRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Comentário não encontrado"));
+
+        ResponseDTO response = new ResponseDTO();
+
+        if (!dto.getTexto().isPresent()) {
+            throw new IllegalArgumentException(
+                    "Informe o novo texto do comentário");
+        }
+
+        String novoTexto = dto.getTexto().get();
+
+        if (novoTexto == null || novoTexto.isBlank()) {
+            throw new IllegalArgumentException(
+                    "O texto do comentário não pode ser vazio");
+        }
+
+        if (comment.getCall().getStatus().equalsIgnoreCase("fechado")) {
+            throw new IllegalArgumentException(
+                    "Não é possível alterar comentário de um chamado fechado");
+        }
+
+        comment.setTexto(novoTexto);
+        commentRepository.save(comment);
+
+        response.setMessage("Comentário alterado com sucesso!");
+
+        return response;
     }
 }
+
