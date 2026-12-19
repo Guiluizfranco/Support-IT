@@ -1,4 +1,4 @@
-import '../styles/loginStyle.css';
+import '../styles/pages/loginStyle.css';
 
 function Login() {
   

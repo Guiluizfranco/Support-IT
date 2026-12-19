@@ -1,4 +1,9 @@
-import '../styles/telaInicialStyle.css';
+
+import Header from '../components/Header';
+import Sidebar from '../components/Sidebar';
+import '../styles/pages/telaInicialStyle.css';
+import '../styles/components/header.css';
+import '../styles/components/sidebar.css';
 
 function TelaInicial() {
 
@@ -6,61 +11,11 @@ function TelaInicial() {
 
          <div className="telainicial-page">
 
-            <aside className="side-bar">
-            <h2 className="sidebar-title">Support-IT</h2>
-
-            <nav className="sidebar-menu">
-                <a href="#" id="inicio" className="menu-item active">
-                    
-                        Início
-                    
-                </a>
-
-                <a href="#" className="menu-item">
-                    
-                        Chamados
-                    
-                </a>
-
-                <a href="#" className="menu-item">
-                    
-                        Novo Chamado
-                    
-                </a>
-
-                <a href="#" className="menu-item">
-                    
-                         Meu perfil
-                   
-                </a>   
-            </nav>
-
-            <div className="sidebar-footer">
-                <a href="#" className="menu-item">
-                   <span>⇥
-                    Sair
-                   </span> 
-                </a>
-            </div>
-        </aside>    
+            <Sidebar tipoUsuario="usuario" />
 
         <main className="main-content">
 
-           <header className="topbar">
-                <div>
-                    <h1>Olá, usuário!</h1>
-                    <p>Acompanhe suas solicitações de suporte</p>
-                </div>
-
-                <div className="user-area">
-                    <button className="notification-button">
-                         🔔
-                          <span className="notification-count">2</span>
-                    </button>
-
-                    <div className="user-avatar">U</div>
-                </div>
-          </header>  
+          <Header />
 
           <div className="filter-container">
             <div className="search-container">

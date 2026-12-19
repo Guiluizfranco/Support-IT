@@ -1,0 +1,117 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.telainicial-page{
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content{
+     height: 85.9vh;
+}
+
+.overview{
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overview-title{
+  height: 20%;
+  width: 90%;
+  display: flex;
+}
+
+h1 {
+  font-size: 25px;
+}
+
+.overview-itens{
+  width: 90%;
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.up-div{
+  width: 70%;
+  height: 50%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.aberto{
+  width: 300px;
+  height: 150px;
+  margin-top: auto;
+  border-radius: 15px;
+  background-color: green;
+}
+
+.em-andamento{
+  width: 300px;
+  height: 150px;
+  margin-top: auto;
+  border-radius: 15px;
+  background-color: red;
+}
+
+.down-div{
+  width: 70%;
+  height: 50%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.concluidos{
+  width: 300px;
+  height: 150px;
+  margin-bottom: auto;
+  border-radius: 15px;
+  background-color: blueviolet;
+}
+
+#abrir-chamado{
+  width: 300px;
+  height: 150px;
+  border-radius: 15px;
+  background-color: blue;
+}
+
+.recent-call{
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.recent-call-title{
+  height: 20%;
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#see-all{
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.table-content{
+  width: 90%;
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background-color: blue;
+}
