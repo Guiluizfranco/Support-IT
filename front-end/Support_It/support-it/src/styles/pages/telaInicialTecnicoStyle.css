@@ -52,7 +52,12 @@ h1 {
   height: 150px;
   margin-top: auto;
   border-radius: 15px;
-  background-color: green;
+  background-color: #88e788;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: aliceblue;
 }
 
 .em-andamento{
@@ -60,7 +65,12 @@ h1 {
   height: 150px;
   margin-top: auto;
   border-radius: 15px;
-  background-color: red;
+  background-color: #ee4242;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: aliceblue;
 }
 
 .down-div{
@@ -76,14 +86,24 @@ h1 {
   height: 150px;
   margin-bottom: auto;
   border-radius: 15px;
-  background-color: blueviolet;
+  background-color: #C3B1E1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: aliceblue;
 }
 
 #abrir-chamado{
   width: 300px;
   height: 150px;
   border-radius: 15px;
-  background-color: blue;
+  background-color: #2563eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: aliceblue;
 }
 
 .recent-call{
@@ -106,12 +126,11 @@ h1 {
   text-decoration: none;
 }
 
-.table-content{
+.table-container{
   width: 90%;
   height: 80%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
-  background-color: blue;
 }

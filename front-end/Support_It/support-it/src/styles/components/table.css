@@ -1,0 +1,45 @@
+.tickets-table {
+    width: 87%;
+    height: 54%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tickets-table thead {
+    background-color: #172b4d;
+    color: #ffffff;
+}
+
+.tickets-table th {
+    padding: 16px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tickets-table td {
+    padding: 15px 14px;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.tickets-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.tickets-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tickets-table td:first-child {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.tickets-table td:nth-child(3) {
+    max-width: 250px;
+    white-space: normal;
+    line-height: 1.5;
+}

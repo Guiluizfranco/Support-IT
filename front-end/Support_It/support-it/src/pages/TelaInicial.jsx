@@ -1,6 +1,7 @@
 
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
+import Table from '../components/Table';
 import '../styles/pages/telaInicialStyle.css';
 import '../styles/components/header.css';
 import '../styles/components/sidebar.css';
@@ -34,24 +35,9 @@ function TelaInicial() {
             
           </div> 
           <div className="table-container">
-            <table className="tickets-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Titulo</th>
-                    <th>Descrição</th>
-                    <th>Status</th>
-                    <th>Data Abertura</th>
-                    <th>Data Fechamento</th>
-                    <th>Categoria</th>
-                    <th>Técinco</th>
-                </tr>
 
-            </thead>
-            <tbody>
+            <Table tipoUsuario="usuario" />
 
-            </tbody>
-          </table>
           </div>
           
 

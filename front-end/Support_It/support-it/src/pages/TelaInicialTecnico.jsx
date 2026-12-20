@@ -1,7 +1,9 @@
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
+import Table from '../components/Table';
 import '../styles/components/header.css';
-import '../styles/pages/telaInicialTecnicoStyle.css'
+import '../styles/pages/telaInicialTecnicoStyle.css';
+import '../styles/components/table.css';
 
 function TelaInicialTecnico(){
 
@@ -27,19 +29,19 @@ function TelaInicialTecnico(){
                <div className="up-div">
                 
                 <div className="aberto">
-                  <label id="abertos">12</label>
+                  <label id="abertos">999</label>
                 </div>
                 <div className="em-andamento">
-                   <label id="em-andamento">12</label>
+                   <label id="em-andamento">999</label>
                 </div>
 
                </div>
                <div className="down-div">
 
                 <div className="concluidos">
-                  <label id="concluidos">12</label>
+                  <label id="concluidos">999</label>
                 </div>
-                <button id="abrir-chamado"></button>
+                <button id="abrir-chamado">+ Novo Chamado</button>
                
                </div> 
                 
@@ -54,7 +56,9 @@ function TelaInicialTecnico(){
                 <a href="#" id="see-all">Ver todos &rarr;</a>
 
               </div>
-              <div className="table-content">
+              <div className="table-container">
+                
+                 <Table tipoUsuario="tecnico" />
 
               </div>
 
