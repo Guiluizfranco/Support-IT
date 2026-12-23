@@ -7,7 +7,7 @@ import TelaInicial from './pages/TelaInicial'
 function App() {
 
   return (
-    <TelaInicialTecnico />
+    <Login />
   )
 }
 

@@ -46,7 +46,7 @@ public class UserService {
         userRepository.save(user);
 
         ResponseDTO response = new ResponseDTO();
-        response.setMessage("Usuário cadastrado com sucesso");
+        response.setMessage("");
 
         return response;
     }
@@ -84,6 +84,20 @@ public class UserService {
 
         return dto;
     }
+    
+    public ResponseUserDTO findUserByEmail(String userEmail) {
+
+        UserEntity user = userRepository.findByEmail(userEmail).orElse(null);
+
+        ResponseUserDTO dto = new ResponseUserDTO();
+
+        if(user == null){
+            return null;
+        }
+
+        return dto;
+        
+    }
 
     public List<ResponseUserDTO> findAllUsers() {
 
@@ -119,7 +133,7 @@ public class UserService {
         userRepository.save(user);
 
         ResponseDTO response = new ResponseDTO();
-        response.setMessage("Usuário atualizado com sucesso!");
+        response.setMessage("");
 
         return response;
     }
@@ -142,7 +156,7 @@ public class UserService {
         userRepository.save(user);
 
         ResponseDTO response = new ResponseDTO();
-        response.setMessage("Usuário atualizado com sucesso!");
+        response.setMessage("");
 
         return response;
     }
@@ -156,7 +170,7 @@ public class UserService {
         userRepository.delete(user);
 
         ResponseDTO response = new ResponseDTO();
-        response.setMessage("Usuário deletado com sucesso");
+        response.setMessage("");
 
         return response;
     }

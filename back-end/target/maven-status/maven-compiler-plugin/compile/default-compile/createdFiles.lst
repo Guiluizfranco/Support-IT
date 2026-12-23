@@ -7,8 +7,8 @@ com\mycompany\support\it\repository\CallRepository.class
 com\mycompany\support\it\service\CommentService.class
 com\mycompany\support\it\SupportIT.class
 com\mycompany\support\it\entity\UserEntity.class
+com\mycompany\support\it\controller\LoginController.class
 com\mycompany\support\it\dto\ResponseDTO.class
-com\mycompany\support\it\dto\CommentDTO.class
 com\mycompany\support\it\dto\tecnico\ResponseTecnicoDTO.class
 com\mycompany\support\it\repository\UserRepository.class
 com\mycompany\support\it\repository\TecnicoRepository.class
@@ -16,6 +16,7 @@ com\mycompany\support\it\dto\user\CreateUserDTO.class
 com\mycompany\support\it\controller\CommentController.class
 com\mycompany\support\it\dto\comment\CreateCommentDTO.class
 com\mycompany\support\it\service\CallService.class
+com\mycompany\support\it\dto\login\LoginDTO.class
 com\mycompany\support\it\dto\user\ResponseUserDTO.class
 com\mycompany\support\it\dto\user\UpdateUserDTO.class
 com\mycompany\support\it\config\JacksonConfig.class
@@ -31,5 +32,6 @@ com\mycompany\support\it\dto\call\UpdateCallDTO.class
 com\mycompany\support\it\controller\TecnicoController.class
 com\mycompany\support\it\entity\CategoryEntity.class
 com\mycompany\support\it\service\TecnicoService.class
+com\mycompany\support\it\service\LoginService.class
 com\mycompany\support\it\dto\TecnicoEntityDTO.class
 com\mycompany\support\it\dto\comment\UpdateCommentDTO.class

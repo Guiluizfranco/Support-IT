@@ -4,7 +4,6 @@
  */
 package com.mycompany.support.it.service;
 
-import com.mycompany.support.it.dto.CommentDTO;
 import com.mycompany.support.it.dto.ResponseDTO;
 import com.mycompany.support.it.dto.comment.CreateCommentDTO;
 import com.mycompany.support.it.dto.comment.ResponseCommentDTO;

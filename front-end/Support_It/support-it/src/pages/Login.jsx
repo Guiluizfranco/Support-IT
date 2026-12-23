@@ -1,6 +1,44 @@
 import '../styles/pages/loginStyle.css';
 
 function Login() {
+
+  async function login(){
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('senha').value;
+
+    const data = {email, password};
+         
+
+    try{
+
+      const response = await fetch('http://localhost:8080/login',{
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok){
+        throw new Error(`Erro na requisição: ${response.status}`);
+      }
+
+      const resultado = await response.json();
+      if(resultado){
+        alert('Login realizado com sucesso!');
+      }else{
+        alert('E-mail ou senha incorretos!');
+      }
+
+    }catch(erro){
+
+      console.error('Falha ao enviar:', erro);
+
+    }
+    
+  }
+  
   
     return (
 
@@ -25,11 +63,11 @@ function Login() {
 
             <p className="login-subtitle">Faça login para acessar o sistema</p>
 
-            <form>
+            <form onSubmit={(e) => {e.preventDefault();login();}}>
               <div className="input-group">
 
-                <label htmlFor="usuario">Usuário</label>
-                <input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário" required/>
+                <label htmlFor="email">E-mail</label>
+                <input type="text" id="email" name="email" placeholder="Digite seu e-mail" required/>
 
               </div>
 
@@ -50,11 +88,6 @@ function Login() {
           
 
         </div>
-
-
-        
-
-         
 
       </div>
 

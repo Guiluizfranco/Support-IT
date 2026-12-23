@@ -14,6 +14,7 @@ public class ResponseUserDTO {
     private Integer id;
     private String nome;
     private String usuario;
+    private String senha;
     private String email;
     private String departamento;
 
@@ -39,6 +40,14 @@ public class ResponseUserDTO {
 
     public void setUsuario(String usuario) {
         this.usuario = usuario;
+    }
+    
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 
     public String getEmail() {

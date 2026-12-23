@@ -8,6 +8,7 @@ import '../styles/components/sidebar.css';
 
 function TelaInicial() {
 
+
     return (
 
          <div className="telainicial-page">
