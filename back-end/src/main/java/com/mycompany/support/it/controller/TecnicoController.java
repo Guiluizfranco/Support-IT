@@ -5,7 +5,6 @@
 package com.mycompany.support.it.controller;
 
 import com.mycompany.support.it.dto.ResponseDTO;
-import com.mycompany.support.it.dto.TecnicoEntityDTO;
 import com.mycompany.support.it.dto.tecnico.ResponseTecnicoDTO;
 import com.mycompany.support.it.dto.tecnico.CreateTecnicoDTO;
 import com.mycompany.support.it.dto.tecnico.UpdateTecnicoDTO;

@@ -14,6 +14,7 @@ public class ResponseTecnicoDTO {
     private Integer id;
     private String nome;
     private String email;
+    private String senha;
     private String especialidade;
     private String status;
 
@@ -40,6 +41,15 @@ public class ResponseTecnicoDTO {
     public void setEmail(String email) {
         this.email = email;
     }
+    
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+     
 
     public String getEspecialidade() {
         return especialidade;

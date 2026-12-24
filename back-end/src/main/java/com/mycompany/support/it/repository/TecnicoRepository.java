@@ -5,6 +5,7 @@
 package com.mycompany.support.it.repository;
 
 import com.mycompany.support.it.entity.TecnicoEntity;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
@@ -13,4 +14,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface TecnicoRepository extends JpaRepository<TecnicoEntity, Integer>{
     
-}
+    Optional<TecnicoEntity> findTecnicoByEmail(String email);
+
+ }

@@ -33,5 +33,4 @@ com\mycompany\support\it\controller\TecnicoController.class
 com\mycompany\support\it\entity\CategoryEntity.class
 com\mycompany\support\it\service\TecnicoService.class
 com\mycompany\support\it\service\LoginService.class
-com\mycompany\support\it\dto\TecnicoEntityDTO.class
 com\mycompany\support\it\dto\comment\UpdateCommentDTO.class

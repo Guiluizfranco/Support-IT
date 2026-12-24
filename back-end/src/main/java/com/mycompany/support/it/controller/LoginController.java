@@ -4,6 +4,7 @@
  */
 package com.mycompany.support.it.controller;
 
+import com.mycompany.support.it.dto.ResponseDTO;
 import com.mycompany.support.it.dto.login.LoginDTO;
 import com.mycompany.support.it.service.LoginService;
 import jakarta.validation.Valid;
@@ -31,11 +32,9 @@ public class LoginController {
     }
     
     @PostMapping
-    public ResponseEntity<?> login(@Valid @RequestBody LoginDTO dto){
+    public ResponseEntity<ResponseDTO> login(@Valid @RequestBody LoginDTO dto){
         
-        boolean autenticado = service.autenticar(dto);
-        
-        return ResponseEntity.ok(autenticado);
+        return ResponseEntity.ok(service.autenticar(dto));
         
     }
     

@@ -5,7 +5,6 @@
 package com.mycompany.support.it.service;
 
 import com.mycompany.support.it.dto.ResponseDTO;
-import com.mycompany.support.it.dto.TecnicoEntityDTO;
 import com.mycompany.support.it.dto.tecnico.CreateTecnicoDTO;
 import com.mycompany.support.it.dto.tecnico.ResponseTecnicoDTO;
 import com.mycompany.support.it.dto.tecnico.UpdateTecnicoDTO;
@@ -16,6 +15,7 @@ import com.mycompany.support.it.repository.TecnicoRepository;
 import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.NoSuchElementException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /**
@@ -29,6 +29,8 @@ public class TecnicoService {
 
     private final TecnicoRepository tecnicoRepository;
     private final CallRepository callRepository;
+    
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(10);
 
     public TecnicoService(
             TecnicoRepository tecnicoRepository,
@@ -44,6 +46,7 @@ public class TecnicoService {
 
         tecnico.setNome(dto.getNome());
         tecnico.setEmail(dto.getEmail());
+        tecnico.setSenha(encoder.encode(dto.getSenha()));
         tecnico.setEspecialidade(dto.getEspecialidade());
         tecnico.setAtivo(true);
 
@@ -53,6 +56,23 @@ public class TecnicoService {
         response.setMessage("Técnico cadastrado com sucesso");
 
         return response;
+    }
+    
+    public ResponseTecnicoDTO findTecnicoByEmail(String tecnicoEmail){
+        
+        TecnicoEntity tecnico = tecnicoRepository.findTecnicoByEmail(tecnicoEmail).orElse(null);
+        
+        ResponseTecnicoDTO dto = new ResponseTecnicoDTO();
+        
+        if(tecnico == null){
+            return null;
+        }
+        
+        dto.setEmail(tecnico.getEmail());
+        dto.setSenha(tecnico.getSenha());
+        
+        return dto;
+        
     }
 
     public ResponseDTO alterSpeciality(

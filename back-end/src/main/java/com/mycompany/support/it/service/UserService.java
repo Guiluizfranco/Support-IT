@@ -94,6 +94,9 @@ public class UserService {
         if(user == null){
             return null;
         }
+        
+        dto.setEmail(user.getEmail());
+        dto.setSenha(user.getSenha());
 
         return dto;
         

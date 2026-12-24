@@ -20,6 +20,9 @@ public class CreateTecnicoDTO {
     @NotBlank(message = "O e-mail é obrigatório")
     @Email(message = "E-mail inválido")
     private String email;
+    
+    @NotBlank(message = "A senha é obrigatório")
+    private String senha;
 
     @NotBlank(message = "A especialidade é obrigatória")
     private String especialidade;
@@ -38,6 +41,14 @@ public class CreateTecnicoDTO {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+    
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 
     public String getEspecialidade() {

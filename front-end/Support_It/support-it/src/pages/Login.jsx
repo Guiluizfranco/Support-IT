@@ -21,14 +21,19 @@ function Login() {
       });
 
       if (!response.ok){
-        throw new Error(`Erro na requisição: ${response.status}`);
+        alert('E-mail ou senha incorretos!');
       }
 
       const resultado = await response.json();
-      if(resultado){
-        alert('Login realizado com sucesso!');
-      }else{
-        alert('E-mail ou senha incorretos!');
+      const perfil = resultado?.message;
+
+      if(perfil === "usuario"){
+        alert('Login realizado com sucesso (usuario)!');
+      
+      }else if(perfil === "tecnico"){
+        
+        alert('Login realizado com sucesso (tecnico)!');
+
       }
 
     }catch(erro){
