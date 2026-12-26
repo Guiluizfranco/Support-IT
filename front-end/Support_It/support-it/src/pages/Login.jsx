@@ -1,6 +1,10 @@
 import '../styles/pages/loginStyle.css';
+import TelaInicialUser from '../pages/TelaInicialUser';
+import { useNavigate } from 'react-router-dom';
 
 function Login() {
+
+  const navigate = useNavigate();
 
   async function login(){
     
@@ -28,11 +32,11 @@ function Login() {
       const perfil = resultado?.message;
 
       if(perfil === "usuario"){
-        alert('Login realizado com sucesso (usuario)!');
+         navigate('/inicio-usuario');
       
       }else if(perfil === "tecnico"){
         
-        alert('Login realizado com sucesso (tecnico)!');
+        navigate('/inicio-tecnico');
 
       }
 

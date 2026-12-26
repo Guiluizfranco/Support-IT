@@ -1,13 +1,28 @@
 import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css'
 import Login from './pages/Login'
 import TelaInicialTecnico from './pages/TelaInicialTecnico'
-import TelaInicial from './pages/TelaInicial'
+import TelaInicialUser from './pages/TelaInicialUser'
 
 function App() {
 
   return (
-    <Login />
+
+    <BrowserRouter>
+
+    <Routes>
+
+         <Route path="/" element={<Login />} /> 
+         <Route path="/inicio-usuario" element={<TelaInicialUser />} /> 
+         <Route path="/inicio-tecnico" element={<TelaInicialTecnico />} /> 
+    
+    </Routes>
+
+    
+    
+    </BrowserRouter>
+
   )
 }
 

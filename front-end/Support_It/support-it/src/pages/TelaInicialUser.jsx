@@ -5,15 +5,51 @@ import Table from '../components/Table';
 import '../styles/pages/telaInicialStyle.css';
 import '../styles/components/header.css';
 import '../styles/components/sidebar.css';
+import { useState, useEffect} from 'react';
 
-function TelaInicial() {
 
+function TelaInicialUser() {
+
+    const [chamados, setChamados] = useState([]);
+    
+    async function tableData(){
+
+      const id = 5;
+
+      try{
+
+      const response = await fetch( `http://localhost:8080/call/user/${id}?page=0&size=10`,{
+        method: 'GET'
+      });
+
+      if (!response.ok){
+        throw new Error(`Erro: ${response.status}`);
+      }
+
+    const resultado = await response.json();
+
+    console.log('Resposta completa do Java:', resultado);
+    console.log('Chamados recebidos:', resultado.content);
+
+    setChamados(resultado.content);
+      
+
+    }catch(erro){
+
+      console.error('Falha ao enviar:', erro);
+
+    }
+    }
+
+    useEffect(() => {
+        tableData();
+    }, []);
 
     return (
 
          <div className="telainicial-page">
 
-            <Sidebar tipoUsuario="usuario" />
+          <Sidebar tipoUsuario="usuario" />
 
         <main className="main-content">
 
@@ -37,7 +73,7 @@ function TelaInicial() {
           </div> 
           <div className="table-container">
 
-            <Table tipoUsuario="usuario" />
+            <Table tipoUsuario="usuario" chamados={chamados} />
 
           </div>
           
@@ -52,4 +88,4 @@ function TelaInicial() {
 
 }
 
-export default TelaInicial
+export default TelaInicialUser
