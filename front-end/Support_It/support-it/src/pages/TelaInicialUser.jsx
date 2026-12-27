@@ -6,44 +6,33 @@ import '../styles/pages/telaInicialStyle.css';
 import '../styles/components/header.css';
 import '../styles/components/sidebar.css';
 import { useState, useEffect} from 'react';
+import { getUserCalls } from '../services/TelaInicialUserService'; 
 
 
 function TelaInicialUser() {
 
-    const [chamados, setChamados] = useState([]);
-    
-    async function tableData(){
+  const [chamados, setChamados] = useState([]);
 
-      const id = 5;
+  async function dataTable(){
 
-      try{
+    try{
 
-      const response = await fetch( `http://localhost:8080/call/user/${id}?page=0&size=10`,{
-        method: 'GET'
-      });
-
-      if (!response.ok){
-        throw new Error(`Erro: ${response.status}`);
-      }
-
-    const resultado = await response.json();
-
-    console.log('Resposta completa do Java:', resultado);
-    console.log('Chamados recebidos:', resultado.content);
+    const resultado = await getUserCalls(5);
 
     setChamados(resultado.content);
-      
 
     }catch(erro){
 
-      console.error('Falha ao enviar:', erro);
+       console.error('Falha ao buscar chamados:', erro);
 
     }
-    }
 
-    useEffect(() => {
-        tableData();
-    }, []);
+  } 
+
+  useEffect(() =>{
+    dataTable();
+  }, []);
+
 
     return (
 

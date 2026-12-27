@@ -51,7 +51,7 @@ public class CallController {
         return service.alterStatusCall(dto, id);
     }
 
-    @PatchMapping("/tecnico/{id}")
+    @PatchMapping("/tecnico/teste/{id}")
     public ResponseDTO alterTecnicoAssociateCall(
             @PathVariable int id,
             @RequestBody UpdateCallDTO dto) {
@@ -71,6 +71,15 @@ public class CallController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         return service.getAllUserCalls(id, page, size);
+    }
+    
+    @GetMapping("/tecnico/{id}")
+    public Page<ResponseCallDTO> getAllTecnicoCalls(
+        @PathVariable Integer id,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size){
+        return service.getAllTecnicoCalls(id, page, size);
+    
     }
 
     @GetMapping("/status")

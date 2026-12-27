@@ -15,11 +15,14 @@ function Table({ tipoUsuario, chamados }) {
 
 
         tecnico:[
-            { nome: 'ID', campo: 'id' },
-            { nome: 'Descrição', campo: 'descricao' },
-            { nome: 'Status', campo: 'status' },
-            { nome: 'Data de Abertura', campo: 'dataAbertura' }
-        ],
+    { nome: 'ID', campo: 'id' },
+    { nome: 'Título', campo: 'titulo' },
+    { nome: 'Descrição', campo: 'descricao' },
+    { nome: 'Status', campo: 'status' },
+    { nome: 'Data de Abertura', campo: 'dataAbertura' },
+    { nome: 'Data de Fechamento', campo: 'dataFechamento' },
+    { nome: 'Usuario ID', campo: 'userId' }
+],
 
         chefe: [
     { nome: 'ID', campo: 'id' },

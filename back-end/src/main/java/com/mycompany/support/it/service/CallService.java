@@ -244,6 +244,43 @@ public class CallService {
                     return dto;
                 });
     }
+    
+    public Page<ResponseCallDTO> getAllTecnicoCalls(Integer id, int page, int size){
+        
+        if (page < 0 || size < 1 || size > 50) {
+            throw new IllegalArgumentException(
+                    "Página ou tamanho inválido. O tamanho máximo é 50.");
+        }
+        
+        TecnicoEntity tecnico = tecnicoRepository.findById(id)
+                .orElseThrow(() ->
+                        new NoSuchElementException("Tecnico não encontrado"));
+        
+        
+        Pageable pageable = PageRequest.of(page, size);
+        
+        return callRepository.findAllByTecnico(tecnico, pageable)
+                .map(call -> {
+                    
+                     ResponseCallDTO dto = new ResponseCallDTO();
+
+                    dto.setId(call.getId());
+                    dto.setTitulo(call.getTitulo());
+                    dto.setDescricao(call.getDescricao());
+                    dto.setStatus(call.getStatus());
+                    dto.setDataAbertura(call.getDataAbertura());
+                    dto.setDataFechamento(call.getDataFechamento());
+                    dto.setUserId(call.getUserEntity().getId());
+                    dto.setCategoryId(call.getCategoryEntity().getId());
+                    dto.setTecnicoId(
+                            call.getTecnicoEntity() == null
+                                    ? 0
+                                    : call.getTecnicoEntity().getId());
+
+                    return dto;
+                    
+                });
+    }
 
     public Page<ResponseCallDTO> getAllStatusCalls(String status, int page, int size) {
 

@@ -4,8 +4,30 @@ import Table from '../components/Table';
 import '../styles/components/header.css';
 import '../styles/pages/telaInicialTecnicoStyle.css';
 import '../styles/components/table.css';
+import { useState, useEffect} from 'react';
+import { getAllTecnicoCall } from '../services/TelaInicialTecnicoService'; 
 
 function TelaInicialTecnico(){
+
+   const [ chamados, setChamados] = useState([]);
+
+    async function tableData(){
+
+      try{
+
+      const resultado = await getAllTecnicoCall(4);
+
+      setChamados(resultado.content);
+
+      }catch(erro){
+
+        console.error('Falha ao buscar chamados:', erro);
+
+      }
+
+    }
+
+    useEffect(() => {tableData();}, []);
 
      return(
        
@@ -58,7 +80,7 @@ function TelaInicialTecnico(){
               </div>
               <div className="table-container">
                 
-                 <Table tipoUsuario="tecnico" />
+                 <Table tipoUsuario="tecnico" chamados={chamados} />
 
               </div>
 
