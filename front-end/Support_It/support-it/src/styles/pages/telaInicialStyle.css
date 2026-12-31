@@ -98,3 +98,127 @@ button{
 table {
   margin-bottom: auto;
 }
+
+.popup-overlay{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); 
+  display: flex;
+  
+  justify-content: center; 
+  align-items: center;     
+  z-index: 9999;  
+
+}
+
+.popup{
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.button-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+
+    border: none;
+    background: transparent;
+    color: #64748b;
+
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: color 0.2s;
+}
+
+
+.popup h3 {
+    color: #1e293b;
+    font-size: 23px;
+    margin: 0;
+}
+
+.popup-description {
+    color: #64748b;
+    font-size: 14px;
+    margin: -10px 0 5px;
+}
+
+.input-call {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-call label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-call input,
+.input-call textarea,
+.input-call select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-call input:focus,
+.input-call textarea:focus,
+.input-call select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.input-call textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.input-call input::placeholder,
+.input-call textarea::placeholder {
+    color: #94a3b8;
+}
+
+.input-call select {
+    cursor: pointer;
+}
+
+.button-submit {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 7px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button-submit:hover {
+    background-color: #1d4ed8;
+}
+
